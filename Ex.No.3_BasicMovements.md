@@ -1,119 +1,60 @@
-# Ex.No: 5  Implementation of Steering behaviour-Pursue and Evade in Unity
-### DATE:  18/11/2026                                                                          
+# Ex.No: 3  Basic movements in Unity 
+### DATE: 18/11/2026                                                                           
 ### REGISTER NUMBER : 212225040053
 ### AIM: 
-To write a program to simulate the process of Pursue and Evade behavior in Unity using NavigationMeshAgent. 
-### Algorithm:
+ To learn the basic movements translation,scaling and rotation of game objects through code.
+### Procedure:
+1. Setup the Scene
+2. Open Unity and create a 3D Scene.
+3. Add three objects:Cube → Rename to Object1 (for movement),Sphere → Rename to Object2 (for rotation).Capsule → Rename to Object3 (for scaling).
+4. Add the Script,Create a C# Script → Name it TransformOperations.cs.
+5. Write the code for translation,scaling and rotation,save and close the script
+6. Save the script
+7. Select any empty GameObject (or create one: GameObject → Create Empty).
+8. Attach the TransformOperations script to it.
+9. In the Inspector, assign Object1 → Drag the Cube,Object2 → Drag the Sphere.Object3 → Drag the Capsule.
+10. Run the Scene Press Play ▶️ in Unity
+11. Stop the program.
+### Program 
 ```
-1. Create a New Unity Project by Open the  Unity Hub and create a new 3D Project.
-2. Name the project "SteeringBehaviors" and select a location. Click Create.
-3.Open Unity Scene (default is SampleScene).
-  In the Hierarchy, create a Plane:
-  Right-click → 3D Object → Plane (this will be the ground).
-  Set its Scale to (10, 1, 10) for a larger surface.
-  Create three Capsule for the Player, Pursuer, and Evader:
-  Rename them to "Player", "Pursuer", and "Evader".
-  Set their Y Position to 0.5 (so they sit on the ground).
-  Change their Material for better distinction (optional).
-3. Add NavMesh and Bake
-   Window → AI → Navigation (opens the Navigation tab).
-   Select the Plane, go to the Navigation tab, and mark it as Navigation Static.
-   Go to the Bake tab and click Bake.
-   or
-   Add navMeshSurface to plane and bake 
-4. Add NavMeshAgent Component
-    Select Pursuer, and Evader.
-    Click Add Component → Search for NavMeshAgent and add it.
-    Adjust NavMeshAgent Settings:
-    Player: Set Speed = 5.
-    Pursuer: Set Speed = 4.
-    Evader: Set Speed = 6.
-5. Write a script for  Player_movement behavior and save it
-
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
-public class Player_movement : MonoBehaviour
+public class TransformOperations : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public float speed;
-    void Start()
-    {
-        float xdir = Input.GetAxis("horizontal") * speed;
-        float zdir = Input.GetAxis("vertical") * speed;
-        transform.position=new Vector3(xdir,zdir);
-    }
+    public Transform object1; // Object for translation
+    public Transform object2; // Object for rotation
+    public Transform object3; // Object for scaling
 
-    // Update is called once per frame
+    public float moveSpeed = 2f;  // Speed of translation
+    public float rotateSpeed = 50f; // Speed of rotation
+    public float scaleSpeed = 0.5f; // Speed of scaling
+
     void Update()
     {
-        
-    }
-}
-**Evader script**
-public class Evader : MonoBehaviour
-{
-    // Start is called before the first frame update
-    public NavMeshAgent agent;
-    public Transform target;
-    public float evadespeed;
-    void Start()
-    {
-        agent= GetComponent<NavMeshAgent>();
-    }
+        // Translate (Move) object1 along the X-axis- Time.deltaTime to make movement smooth across all frame rates
+        if (object1 != null)
+        {
+            object1.position += Vector3.right * moveSpeed * Time.deltaTime;
+        }
 
-    void evade()
-    {
-        Vector3 fleedir = transform.position - target.position;
-        Vector3 evadeposition = transform.position + fleedir.normalized * evadespeed;
-        agent.SetDestination(evadeposition);
+        // Rotate object2 around the Y-axis
+        if (object2 != null)
+        {
+            object2.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+        }
 
+        // Scale object3 up and down
+        if (object3 != null)
+        {
+            float scaleChange = Mathf.PingPong(Time.time * scaleSpeed, 1f) + 0.5f; // generates a value that moves back and forth between 0 and length
+            object3.localScale = new Vector3(scaleChange, scaleChange, scaleChange);
+        }
     }
-    // Update is called once per frame
-    void Update()
-    {
-        evade();          
-     }
 }
-**Pursuer script**
-public class Pursuer: MonoBehaviour
-{
-    // Start is called before the first frame update
-    NavMeshAgent agent;
-    public Transform target;
-    public float speed;
-    void Start()
-    {
-        agent=this.GetComponent<NavMeshAgent>();
-    }
-       // Update is called once per frame
-    void pursue()
-    {
-       Vector3 targetvelocity=target.position-transform.position;
-       Vector3 futurepos = transform.position + targetvelocity.normalized*speed;
-       agent.SetDestination(target.position);
-    } 
-    // Update is called once per frame
-    void Update()
-    {
-        pursue();          
-     }
-}
-7. Attach the Script to each player,pursuer and Evader.
-   Drag & Drop the Target from the Hierarchy into the "Target" field in the script component ( For pursuer and Evader).
-12. Run the game 
-13. Stop the program
-    
 ```
 ### Output:
 
 
-![Screenshot 2025-04-27 054444](https://github.com/user-attachments/assets/7bc171bc-dcc1-41ad-a369-de7ca4208af5)
-
-![Screenshot 2025-04-27 054521](https://github.com/user-attachments/assets/3a8d74e0-87bf-4155-bfe7-b3b7d88eec03)
-
-![Screenshot 2025-04-27 054544](https://github.com/user-attachments/assets/63f7d16a-cbe8-442d-856b-859283d53a47)
+![ex3](https://github.com/user-attachments/assets/cadc24df-9379-46d4-b38a-f6889fd54f63)
 
 
 
@@ -121,4 +62,6 @@ public class Pursuer: MonoBehaviour
 
 
 ### Result:
-Thus the simple pursue and evade behavior was implemented successfully.
+Thus the basic movement is learned through scripting
+
+
