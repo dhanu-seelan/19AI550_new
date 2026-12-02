@@ -1,6 +1,6 @@
 # Ex.No: 2  Welcome Script in Unity
-### DATE:                                                                            
-### REGISTER NUMBER : 
+### DATE:  15-11-2026                                                                    
+### REGISTER NUMBER : 212225040053
 ### AIM: 
  To learn the basic scripting in Unity and print welcome message in Console window. 
 ### Procedure:
@@ -36,8 +36,9 @@ public class FirstScript : MonoBehaviour
 ```
 ### Output:
 
+![image](https://github.com/user-attachments/assets/79854142-14c6-4390-a00a-a04d302d1b79)
 
 
 ### Result:
-Thus the welcome script was printed on Console Window  sucessfully.
+Thus the unity installation was completed sucessfully.
 
